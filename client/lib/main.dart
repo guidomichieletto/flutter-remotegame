@@ -236,7 +236,9 @@ class _TrisGameState extends State<TrisGame> with SingleTickerProviderStateMixin
           final w = msg['winner'];
           if (w == 'draw' || w == 'Pareggio') winner = 'Pareggio'; else winner = (w is String) ? w : '';
           winningLine = msg['winningLine'] is List ? List<int>.from(msg['winningLine'].map((e) => e as int)) : [];
-          _isMyTurn = !_isMyTurn; // after game end, turn can be considered switched (for next game)
+
+          _isMyTurn = (msg['nextPlayer'] ?? 'X') == _mySymbol;
+          isXTurn = (msg['nextPlayer'] ?? 'X') == 'X';
         });
       }
     } else if (type == 'error') {
@@ -361,33 +363,6 @@ class _TrisGameState extends State<TrisGame> with SingleTickerProviderStateMixin
                     ),
                   ),
                 ),
-              ),
-            ),
-
-            // Pulsanti
-            Padding(
-              padding: const EdgeInsets.all(20.0),
-              child: Row(
-                mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                children: [
-                  _buildButton(
-                    'Nuova Partita',
-                    Icons.refresh,
-                    Colors.blue,
-                    _isConnected
-                        ? () {
-                            _sendMessage({'type': 'join', 'name': _playerName});
-                            _resetGame();
-                          }
-                        : null,
-                  ),
-                  _buildButton(
-                    'Reset Punteggio',
-                    Icons.restart_alt,
-                    Colors.orange,
-                    _isConnected ? _resetScore : null,
-                  ),
-                ],
               ),
             ),
           ],

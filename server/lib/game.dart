@@ -60,6 +60,7 @@ class Game {
         'type': 'result',
         'winner': winner,
         'board': board,
+        'nextPlayer': (turn == 'X') ? 'O' : 'X', // for next game
       };
       if (winner != 'draw') {
         result['winningLine'] = _winningLineFor(winner);
