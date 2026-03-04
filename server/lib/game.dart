@@ -1,4 +1,5 @@
 import 'dart:io';
+import 'dart:async';
 import 'package:remotegame_server/player.dart';
 
 class Game {
@@ -64,6 +65,15 @@ class Game {
         result['winningLine'] = _winningLineFor(winner);
       }
       broadcast(result);
+      // After a short delay, reset the board and start a new game.
+      Timer(const Duration(seconds: 2), () {
+        board = List.filled(9, '');
+        finished = false;
+        // alternate who starts the next game for fairness
+        turn = (turn == 'X') ? 'O' : 'X';
+        final startMsg = {'type': 'start', 'board': board, 'first': turn};
+        broadcast(startMsg);
+      });
       return null;
     }
 

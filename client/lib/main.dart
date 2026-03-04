@@ -236,6 +236,7 @@ class _TrisGameState extends State<TrisGame> with SingleTickerProviderStateMixin
           final w = msg['winner'];
           if (w == 'draw' || w == 'Pareggio') winner = 'Pareggio'; else winner = (w is String) ? w : '';
           winningLine = msg['winningLine'] is List ? List<int>.from(msg['winningLine'].map((e) => e as int)) : [];
+          _isMyTurn = !_isMyTurn; // after game end, turn can be considered switched (for next game)
         });
       }
     } else if (type == 'error') {

@@ -97,7 +97,7 @@ class TcpGameServer {
         playerInGame.send(err);
       } else {
         // if game finished, remove mapping
-        if (game.finished) _matchMaker.removeGame(game);
+        // if (game.finished) _matchMaker.removeGame(game);
       }
       return;
     }
