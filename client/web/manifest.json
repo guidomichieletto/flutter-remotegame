@@ -1,6 +1,6 @@
 {
-    "name": "remotegame",
-    "short_name": "remotegame",
+    "name": "client_new",
+    "short_name": "client_new",
     "start_url": ".",
     "display": "standalone",
     "background_color": "#0175C2",

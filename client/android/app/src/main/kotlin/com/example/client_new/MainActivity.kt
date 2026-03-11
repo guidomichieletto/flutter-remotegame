@@ -1,4 +1,4 @@
-package com.example.remotegame
+package com.example.client_new
 
 import io.flutter.embedding.android.FlutterActivity
 
